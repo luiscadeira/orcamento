@@ -4,7 +4,7 @@ Aplicação web para gerenciar a agenda, orçamentos, serviços e histórico da 
 
 ## Demonstração
 
-**Acesse o sistema publicado:** [https://luiscadeira.github.io/Star/](https://luiscadeira.github.io/Star/)
+**Acesse o sistema publicado:** [https://luiscadeira.github.io/orcamento/](https://luiscadeira.github.io/orcamento/)
 
 ## Imagens do sistema
 
