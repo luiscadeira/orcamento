@@ -132,7 +132,7 @@ C:\wamp64\www\starstudio\Orçamento
 No navegador:
 
 ```text
-http://localhost/starstudio/Orçamento/
+http://localhost/Orçamento/
 ```
 
 ## Persistencia

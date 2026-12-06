@@ -54,7 +54,7 @@ git push origin main
 ```
 
 #### **2. Verificar estrutura no GitHub**
-Acesse: https://github.com/luiscadeira/Star/tree/main
+Acesse: https://github.com/luiscadeira/orcamento/tree/main
 
 Deve existir a pasta `image/` com os 4 arquivos JPG.
 
@@ -70,13 +70,13 @@ No navegador:
 ## 🌐 **URLS CORRETAS**
 
 ### **GitHub Pages**
-- Site: https://luiscadeira.github.io/Star/
-- Imagens: https://luiscadeira.github.io/Star/image/nome-da-imagem.jpg
+- Site: https://luiscadeira.github.io/orcamento/
+- Imagens: https://luiscadeira.github.io/orcamento/nome-da-imagem.jpg
 
 ### **Exemplos**
-- Agenda: https://luiscadeira.github.io/Star/image/agenda.jpg
-- Histórico: https://luiscadeira.github.io/Star/image/historico.jpg
-- Serviços: https://luiscadeira.github.io/Star/image/serviços.jpg
+- Agenda: https://luiscadeira.github.io/orcamento/agenda.jpg
+- Histórico: https://luiscadeira.github.io/orcamento/historico.jpg
+- Serviços: https://luiscadeira.github.io/orcamento/serviços.jpg
 
 ---
 
@@ -122,7 +122,7 @@ git push origin main
 
 ### **4. Verificar deploy**
 Aguarde 2-3 minutos e acesse:
-- https://luiscadeira.github.io/Star/
+- https://luiscadeira.github.io/orcamento/
 
 ---
 
@@ -130,10 +130,10 @@ Aguarde 2-3 minutos e acesse:
 
 ### **1. Testar Imagens**
 Verifique se todas as URLs funcionam:
-- [ ] Agenda: https://luiscadeira.github.io/Star/image/agenda.jpg
-- [ ] Serviços: https://luiscadeira.github.io/Star/image/adicionar-serviços.jpg
-- [ ] Histórico: https://luiscadeira.github.io/Star/image/historico.jpg
-- [ ] Gerenciar: https://luiscadeira.github.io/Star/image/serviços.jpg
+- [ ] Agenda: https://luiscadeira.github.io/orcamento/agenda.jpg
+- [ ] Serviços: https://luiscadeira.github.io/orcamento/adicionar-serviços.jpg
+- [ ] Histórico: https://luiscadeira.github.io/orcamento/historico.jpg
+- [ ] Gerenciar: https://luiscadeira.github.io/orcamento/serviços.jpg
 
 ### **2. Testar Funcionalidades**
 - [ ] PWA instala corretamente
@@ -163,7 +163,7 @@ mv image/*.jpg .
 ### **Opção 2: Usar GitHub como CDN**
 Referenciar imagens diretamente do GitHub:
 ```
-![Agenda](https://raw.githubusercontent.com/luiscadeira/Star/main/image/agenda.jpg)
+![Agenda](https://raw.githubusercontent.com/luiscadeira/orcamento/main/agenda.jpg)
 ```
 
 ### **Opção 3: Hospedar externamente**

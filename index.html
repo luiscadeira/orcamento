@@ -12,7 +12,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="Icon.png">
-    <base href="/Star/">
+    <base href="./">
     <title>Star Studio Car</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="pwa-styles.css">
@@ -1340,7 +1340,7 @@
                 }
             });
 
-            navigator.serviceWorker.register('/Star/sw.js')
+            navigator.serviceWorker.register('./sw.js')
                 .then(() => {
                     if (window.matchMedia('(display-mode: standalone)').matches) {
                         const installButton = document.getElementById('installButton');

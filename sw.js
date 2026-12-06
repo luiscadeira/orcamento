@@ -1,5 +1,5 @@
-const CACHE_NAME = 'star-studio-v6';
-const BASE_PATH = '/Star';
+const CACHE_NAME = 'star-studio-v7';
+const BASE_PATH = new URL('.', self.location).pathname.replace(/\/$/, '');
 const ASSETS = [
     `${BASE_PATH}/`,
     `${BASE_PATH}/index.html`,
@@ -9,10 +9,10 @@ const ASSETS = [
     `${BASE_PATH}/styles.css`,
     `${BASE_PATH}/pwa-styles.css`,
     `${BASE_PATH}/image-optimization.css`,
-    `${BASE_PATH}/image/agenda.jpg`,
-    `${BASE_PATH}/image/adicionar-serviços.jpg`,
-    `${BASE_PATH}/image/historico.jpg`,
-    `${BASE_PATH}/image/serviços.jpg`,
+    `${BASE_PATH}/agenda.jpg`,
+    `${BASE_PATH}/adicionar-serviços.jpg`,
+    `${BASE_PATH}/historico.jpg`,
+    `${BASE_PATH}/serviços.jpg`,
     'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css',
     'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js'
 ];
@@ -114,8 +114,8 @@ self.addEventListener('push', (event) => {
     const title = 'Star Studio Car';
     const options = {
         body: event.data.text(),
-        icon: '/Star/Icon.png',
-        badge: '/Star/Icon.png',
+        icon: new URL('Icon.png', self.location).href,
+        badge: new URL('Icon.png', self.location).href,
         vibrate: [100, 50, 100],
         data: { primaryKey: 1 }
     };
