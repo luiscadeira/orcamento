@@ -1,4 +1,4 @@
-const CACHE_NAME = 'star-studio-v9';
+const CACHE_NAME = 'star-studio-v9.2';
 const BASE_PATH = new URL('.', self.location).pathname.replace(/\/$/, '');
 const ASSETS = [
     `${BASE_PATH}/`,

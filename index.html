@@ -301,7 +301,7 @@
             }
             carregarAgendaSalva();
 
-            const today = new Date().toISOString().split('T')[0];
+            const today = formatarDataLocal(new Date());
             const serviceDateEl = document.getElementById('serviceDate');
             if (serviceDateEl && !serviceDateEl.value) serviceDateEl.value = today;
 
@@ -331,14 +331,35 @@
             }
 
             const dateEl = document.getElementById('mondayDate');
-            if (dataSalva && dateEl) {
-                dateEl.value = dataSalva;
-            } else {
-                setProximaSegunda();
+            const segundaAtual = obterSegundaAtual();
+            let mudouDeSemana = false;
+
+            if (dateEl) {
+                if (dataSalva) {
+                    const dataAnterior = new Date(dataSalva + 'T12:00:00');
+                    if (!Number.isNaN(dataAnterior.getTime()) && formatarDataLocal(dataAnterior) !== segundaAtual) {
+                        dateEl.value = segundaAtual;
+                        localStorage.setItem('star_agenda_data', segundaAtual);
+                        mudouDeSemana = true;
+                        mudouDeSemana = true;
+                    } else {
+                        dateEl.value = dataSalva;
+                    }
+                } else {
+                    dateEl.value = segundaAtual;
+                    localStorage.setItem('star_agenda_data', segundaAtual);
+                }
             }
 
-            if (Array.isArray(statusSalvo)) {
+            if (!mudouDeSemana && Array.isArray(statusSalvo)) {
                 statusSalvo.forEach((status, i) => {
+                    const el = document.getElementById(`status-${i}`);
+                    if (el) el.value = status;
+                });
+            } else if (mudouDeSemana) {
+                const statusAbertos = dias.map(() => 'Aberta ✅');
+                localStorage.setItem('star_agenda_status', JSON.stringify(statusAbertos));
+                statusAbertos.forEach((status, i) => {
                     const el = document.getElementById(`status-${i}`);
                     if (el) el.value = status;
                 });
@@ -356,13 +377,25 @@
             }
         }
 
+        function formatarDataLocal(data) {
+            const ano = data.getFullYear();
+            const mes = String(data.getMonth() + 1).padStart(2, '0');
+            const dia = String(data.getDate()).padStart(2, '0');
+            return `${ano}-${mes}-${dia}`;
+        }
+
+        function obterSegundaAtual() {
+            const hoje = new Date();
+            hoje.setHours(12, 0, 0, 0);
+            const diaSemana = hoje.getDay();
+            const diferenca = diaSemana === 0 ? 1 : 1 - diaSemana;
+            hoje.setDate(hoje.getDate() + diferenca);
+            return formatarDataLocal(hoje);
+        }
+
         function setProximaSegunda() {
-            const d = new Date();
-            const day = d.getDay();
-            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-            const monday = new Date(d.setDate(diff));
             const dateEl = document.getElementById('mondayDate');
-            if (dateEl) dateEl.value = monday.toISOString().split('T')[0];
+            if (dateEl) dateEl.value = obterSegundaAtual();
         }
 
         function atualizarSemana() {
