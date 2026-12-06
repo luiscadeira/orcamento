@@ -73,7 +73,8 @@
                 <div style="display:flex; gap:10px">
                     <input type="text" id="carInfo" placeholder="VEÍCULO" oninput="gerarMensagemIndividual()">
                     <input type="text" id="plateInfo" placeholder="PLACA" maxlength="8"
-                        style="text-transform:uppercase" oninput="formatarPlaca(this); buscarHistorico(this.value)">
+                        style="text-transform:uppercase" oninput="formatarPlaca(this); validarPlaca(this); buscarHistorico(this.value)"
+                        onblur="validarPlaca(this)">
                 </div>
                 <div style="display:flex; gap:10px">
                     <input type="date" id="serviceDate" onchange="gerarMensagemIndividual()">
@@ -511,19 +512,26 @@
                 texto = `Seu carro está pronto, *${nome}*! ✨🚗\n\nFinalizamos os serviços no seu *${carro}* — placa *${placa}*!\n\n${link ? `📸 *Veja as fotos do serviço:* ${link}\n\n` : ''}O veículo já está disponível para retirada. 🌟\n\n📍 *Localização:* ${MAP_LINK}\n\nLuis – *STAR STUDIO CAR* 🚗✨`;
             } else if (isQuote) {
                 const servicesText = selecionados.map(s =>
-                    `✅ ${s.name} — ${fmtBRL.format(s.quotePrice)}`
+                    `• ${s.name} — ${fmtBRL.format(s.quotePrice)}`
                 ).join('\n') || '⚠️ Nenhum serviço selecionado';
-                texto = `🚘 *STAR STUDIO CAR*\n\nOlá, *${nome}*! 👋\n\nSegue seu orçamento:\n\n🚗 *Veículo:* ${carro}\n🔖 *Placa:* ${placa}\n📅 *Data:* ${dataF}\n\n🛠️ *Serviços:*\n${servicesText}\n\n💰 *Valor total:* ${fmtBRL.format(total)}\n\n💳 *Cartão:* até 5x de ${fmtBRL.format(total / 5)}\n\n💠 *No Pix:* ${fmtBRL.format(totalPix)}\n\n━━━━━━━━━━━━━━━━━━\n\n📲 Atendimento somente com horário agendado.\n\nSerá um prazer cuidar do seu veículo! 🚗✨\n\n*Luis – STAR STUDIO CAR*`;
+                texto = `🚘 *STAR STUDIO CAR*\n\nOlá, *${nome}*! 👋\n\n*Segue seu orçamento:*\n\n🚗 *Veículo:* ${carro}\n🔖 *Placa:* ${placa}\n📅 *Data:* ${dataF}\n\n🛠️ *SERVIÇOS CONTRATADOS:*\n\n${servicesText}\n\n💰 *Valor total:* ${fmtBRL.format(total)}\n\n💳 *Cartão:* até 5x de ${fmtBRL.format(total / 5)}\n\n💠 *No Pix:* ${fmtBRL.format(totalPix)}\n\n━━━━━━━━━━━━━━━━━━\n\n📲 *Atendimento somente com horário agendado.*\n\nSerá um prazer cuidar do seu veículo! 🚗\n\n*Luis – STAR STUDIO CAR*`;
             } else {
                 const servicesText = selecionados.map(s =>
-                    `✅ ${s.name} — ${fmtBRL.format(s.catalogPrice)}`
+                    `• ${s.name} — ${fmtBRL.format(s.catalogPrice)}`
                 ).join('\n') || '⚠️ Nenhum serviço selecionado';
                 const horaFormatada = hora !== '00:00'
                     ? hora.replace(':', 'h').replace(/h([0-9])$/, 'h0$1')
                     : 'A confirmar';
-                texto = `Olá, *${nome}*! 👋\n\nSeu agendamento na *STAR STUDIO CAR* está confirmado! ✅\n\n🚗 *Veículo:* ${carro}\n🔖 *Placa:* ${placa}\n\n📅 *Data:* ${dataF}\n⏰ *Horário:* ${horaFormatada}\n\n🛠️ *Serviços contratados:*\n${servicesText}\n\n💰 *Valor total:* ${fmtBRL.format(total)}\n\n💳 *Cartão de crédito:* até 5x de ${fmtBRL.format(total / 5)}\n\n💠 *Pagamento via Pix:* ${fmtBRL.format(totalPix)}\n\n━━━━━━━━━━━━━━━━━━`;
-                if (danos.length > 0) texto += `\n\n⚠️ *Vistoria:* ${danos.join(', ')}.`;
-                texto += `\n\n📍 *Nossa localização:*\n${MAP_LINK}\n\nAgradecemos pela preferência! Será um prazer cuidar do seu veículo. 🚗✨\n\n*Luis – STAR STUDIO CAR*`;
+                texto = `Olá, *${nome}*! 👋\n\nSeu agendamento na *STAR STUDIO CAR* está confirmado! ✅\n\n🚗 *Veículo:* ${carro}\n🔖 *Placa:* ${placa}\n\n📅 *Data:* ${dataF}\n⏰ *Horário:* ${horaFormatada}\n\n🛠️ *SERVIÇOS CONTRATADOS:*\n\n${servicesText}\n\n💰 *Valor total:* ${fmtBRL.format(total)}\n\n💳 *Cartão de crédito:* até 5x de ${fmtBRL.format(total / 5)}\n\n💠 *Pix:* ${fmtBRL.format(totalPix)}\n\n━━━━━━━━━━━━━━━━━━`;
+                if (danos.length > 0) {
+                    const vistoriaFormatada = danos
+                        .map(dano => dano.toLowerCase())
+                        .join(', ')
+                        .replace(/, ([^,]*)$/, ' e $1');
+                    texto += `\n\n⚠️ *Vistoria do veículo:*\n\n${vistoriaFormatada.charAt(0).toUpperCase() + vistoriaFormatada.slice(1)}.`;
+                    texto += `\n\n━━━━━━━━━━━━━━━━━━`;
+                }
+                texto += `\n\n📍 *Nossa localização:*\n\n${MAP_LINK}\n\nAgradecemos pela preferência! Será um prazer cuidar do seu veículo.\n\n*Luis – STAR STUDIO CAR* 🚗`;
             }
 
             const out = document.getElementById('outputIndividual');
@@ -565,7 +573,8 @@
         }
 
         function salvarNoHistorico() {
-            const placa = document.getElementById('plateInfo').value.trim().toUpperCase();
+            const plateInput = document.getElementById('plateInfo');
+            const placa = plateInput.value.trim().toUpperCase();
             const veiculo = document.getElementById('carInfo').value.trim();
             const nome = document.getElementById('clientName').value.trim();
             const phone = document.getElementById('clientPhone').value.trim();
@@ -575,6 +584,11 @@
             const servicos = getSelectedServices();
 
             if (!placa || !nome) return;
+            if (!validarPlaca(plateInput)) {
+                showToast("Informe uma placa válida");
+                plateInput.focus();
+                return;
+            }
 
             let dataFormatada = '';
             if (dataServico) {
@@ -654,11 +668,17 @@
 
                 agrupadoPorData[dataChave].forEach(item => {
                     const safeId = escapeHtml(item.id);
+                    const status = ['agendado', 'concluido', 'cancelado'].includes(item.status)
+                        ? item.status
+                        : 'agendado';
+                    const statusLabel = status === 'concluido'
+                        ? 'CONCLUÍDO'
+                        : (status === 'cancelado' ? 'CANCELADO' : 'AGENDADO');
                     html += `
-                        <div class="history-item">
+                        <div class="history-item status-${status}">
                             <div class="history-header">
                                 <span class="history-plate">🚗 ${escapeHtml(item.placa)}</span>
-                                <span class="history-badge">${item.status === 'concluido' ? 'CONCLUÍDO' : 'AGENDADO'}</span>
+                                <span class="history-badge status-badge-${status}">${statusLabel}</span>
                                 <span class="history-date">${escapeHtml(item.hora || '')}</span>
                             </div>
                             <div class="history-client">${escapeHtml(item.nome)}</div>
@@ -671,7 +691,9 @@
                             ` : ''}
                             <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
                                 <button class="btn-save" onclick="enviarProntoWhatsApp('${safeId}')">📱 Pronto</button>
-                                ${item.status !== 'concluido' ? `<button class="btn-save" onclick="marcarConcluido('${safeId}')">✅ Concluir</button>` : ''}
+                                ${status === 'agendado' ? `<button class="btn-save" onclick="marcarConcluido('${safeId}')">✅ Concluir</button>` : ''}
+                                ${status === 'agendado' ? `<button class="btn-cancel" onclick="marcarCancelado('${safeId}')">✖ Cancelar</button>` : ''}
+                                ${status === 'cancelado' ? `<button class="btn-save" onclick="reativarAgendamento('${safeId}')">↩️ Reativar</button>` : ''}
                                 <button class="trash-btn" onclick="deletarDoHistorico('${safeId}')">🗑️</button>
                             </div>
                         </div>
@@ -705,6 +727,27 @@
             showToast("Agendamento concluído");
         }
 
+        function marcarCancelado(id) {
+            if (!confirm("Cancelar este agendamento?")) return;
+            const historico = getHistory();
+            const item = historico.find(h => h.id === id);
+            if (!item) return;
+            item.status = 'cancelado';
+            saveHistory(historico);
+            carregarAbaHistorico();
+            showToast("Agendamento cancelado");
+        }
+
+        function reativarAgendamento(id) {
+            const historico = getHistory();
+            const item = historico.find(h => h.id === id);
+            if (!item) return;
+            item.status = 'agendado';
+            saveHistory(historico);
+            carregarAbaHistorico();
+            showToast("Agendamento reativado");
+        }
+
         function enviarProntoWhatsApp(id) {
             const item = getHistory().find(h => h.id === id);
             if (!item) return;
@@ -732,8 +775,37 @@
 
         // --- AUXILIARES ---
         function formatarPlaca(input) {
-            const placa = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
-            input.value = placa.length > 3 ? `${placa.slice(0, 3)}-${placa.slice(3)}` : placa;
+            const limpa = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
+            const mercosul = limpa.length >= 5
+                && /^[A-Z]{3}[0-9][A-Z]/.test(limpa);
+
+            input.value = !mercosul && limpa.length > 3
+                ? `${limpa.slice(0, 3)}-${limpa.slice(3)}`
+                : limpa;
+        }
+
+        function validarPlaca(input) {
+            const limpa = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (!limpa) {
+                input.style.borderColor = '';
+                input.style.boxShadow = '';
+                input.removeAttribute('title');
+                return false;
+            }
+
+            const mercosul = /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(limpa);
+            const antiga = /^[A-Z]{3}[0-9]{4}$/.test(limpa);
+            const valida = mercosul || antiga;
+
+            input.style.borderColor = valida ? '#22c55e' : '#ef4444';
+            input.style.boxShadow = valida
+                ? '0 0 0 1px rgba(34,197,94,.18)'
+                : '0 0 0 1px rgba(239,68,68,.18)';
+            input.title = valida
+                ? (mercosul ? 'Placa Mercosul válida' : 'Placa antiga válida')
+                : 'Use o formato ABC1D23 ou ABC-1234';
+
+            return valida;
         }
 
         async function copiar(id) {
@@ -769,7 +841,11 @@
             document.getElementById('clientName').value = "";
             document.getElementById('clientPhone').value = "";
             document.getElementById('carInfo').value = "";
-            document.getElementById('plateInfo').value = "";
+            const plateInput = document.getElementById('plateInfo');
+            plateInput.value = "";
+            plateInput.style.borderColor = '';
+            plateInput.style.boxShadow = '';
+            plateInput.removeAttribute('title');
             document.getElementById('linkFotos').value = "";
             document.getElementById('serviceDate').value = new Date().toISOString().split('T')[0];
             document.getElementById('serviceTime').value = "";
@@ -1206,7 +1282,8 @@
                     star_history: localStorage.getItem('star_history'),
                     star_agenda_status: localStorage.getItem('star_agenda_status'),
                     star_agenda_data: localStorage.getItem('star_agenda_data'),
-                    star_service_favorites: localStorage.getItem('star_service_favorites')
+                    star_service_favorites: localStorage.getItem('star_service_favorites'),
+                    star_services_catalog_version: localStorage.getItem('star_services_catalog_version')
                 }
             };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1241,7 +1318,8 @@
                         'star_history',
                         'star_agenda_status',
                         'star_agenda_data',
-                        'star_service_favorites'
+                        'star_service_favorites',
+                        'star_services_catalog_version'
                     ];
                     keys.forEach(k => {
                         if (data[k] !== undefined && data[k] !== null) {

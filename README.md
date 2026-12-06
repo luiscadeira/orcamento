@@ -79,7 +79,8 @@ As mensagens incluem:
 - Edicao do nome, ícone, valor normal e valor Pix.
 - Exclusao de serviços.
 - Restauracao do catálogo padrão.
-- Salvamento no navegador e sincronizacao com o servidor.
+- Salvamento no navegador com LocalStorage.
+- Exportacao e importacao de backup em arquivo JSON.
 
 ## Catalogo atual
 
@@ -103,8 +104,8 @@ Os dados podem ser editados na aba `CONFIG`.
 - CSS3.
 - JavaScript puro.
 - LocalStorage.
-- PHP para persistencia dos serviços.
-- JSON.
+- PHP no modo local com servidor WAMP.
+- JSON para dados auxiliares.
 - Progressive Web App.
 - WhatsApp.
 
@@ -117,7 +118,7 @@ pwa-styles.css        Estilos da interface PWA
 manifest.json         Configuracao do aplicativo
 sw.js                 Service Worker
 services.json         Catalogo de serviços
-save_services.php     Persistencia dos serviços no servidor
+save_services.php     Persistencia PHP no modo WAMP
 README.md             Documentacao do projeto
 ```
 
@@ -137,4 +138,4 @@ http://localhost/Orçamento/
 
 ## Persistencia
 
-Os dados principais sao armazenados no LocalStorage do navegador. O catalogo de serviços também pode ser sincronizado com `services.json` por meio de `save_services.php`.
+Os dados principais são armazenados no LocalStorage do navegador. No GitHub Pages não há PHP nem banco de dados. `save_services.php` e `services.json` podem ser usados em hospedagem PHP/WAMP.

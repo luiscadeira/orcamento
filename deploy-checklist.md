@@ -14,12 +14,12 @@ Verifique se todos estes arquivos estão no repositório:
 - ✅ `sw.js` - Service Worker atualizado
 
 #### **Imagens**
-- ✅ `logo.png` - Logo principal (3.5MB - precisa otimização)
-- ✅ `Icon.png` - Ícone do PWA (862KB)
-- ✅ `image/agenda.jpg` - Screenshot agenda (90KB)
-- ✅ `image/adicionar-serviços.jpg` - Screenshot serviços (88KB)
-- ✅ `image/historico.jpg` - Screenshot histórico (81KB)
-- ✅ `image/serviços.jpg` - Screenshot gerenciar (116KB)
+- ✅ `logo.png` - Logo principal
+- ✅ `Icon.png` - Ícone do PWA
+- ✅ `agenda.jpg` - Screenshot agenda
+- ✅ `adicionar-serviços.jpg` - Screenshot serviços
+- ✅ `historico.jpg` - Screenshot histórico
+- ✅ `serviços.jpg` - Screenshot gerenciar
 
 #### **Backend**
 - ✅ `save_services.php` - Endpoint seguro
@@ -38,7 +38,7 @@ Verifique se todos estes arquivos estão no repositório:
 ### 🚨 **Causa do Problema**
 As imagens não estão sendo encontradas no GitHub Pages porque:
 
-1. **Pasta `/image/` não foi enviada** para o repositório
+1. **As imagens devem ficar na raiz do repositório**
 2. **Caminho incorreto** no Service Worker
 3. **Cache desatualizado** no navegador
 
@@ -48,7 +48,7 @@ As imagens não estão sendo encontradas no GitHub Pages porque:
 ```bash
 # No terminal, na pasta do projeto
 git status
-git add image/
+git add agenda.jpg adicionar-serviços.jpg historico.jpg serviços.jpg
 git commit -m "Adicionando screenshots das telas"
 git push origin main
 ```
@@ -56,7 +56,7 @@ git push origin main
 #### **2. Verificar estrutura no GitHub**
 Acesse: https://github.com/luiscadeira/orcamento/tree/main
 
-Deve existir a pasta `image/` com os 4 arquivos JPG.
+Devem existir na raiz do repositório os 4 arquivos JPG.
 
 #### **3. Limpar cache do Service Worker**
 No navegador:
@@ -153,7 +153,7 @@ Verifique se todas as URLs funcionam:
 ## 🚨 **SOLUÇÃO RÁPIDA SE AS IMAGENS NÃO FUNCIONAREM**
 
 ### **Opção 1: Mover imagens para raiz**
-Se a pasta `/image/` não funcionar:
+Se houver uma pasta antiga `/image/`, os links do sistema devem usar a raiz:
 ```bash
 # Mover imagens para a raiz
 mv image/*.jpg .

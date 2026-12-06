@@ -36,13 +36,6 @@ header img {
     display: none;
 }
 
-/* WebP fallback */
-@supports (format('webp')) {
-    .webp-optimized {
-        background-image: url('logo.webp');
-    }
-}
-
 /* Loading spinner */
 .image-loading {
     position: relative;

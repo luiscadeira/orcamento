@@ -8,10 +8,10 @@ const path = require('path');
 const images = [
     { src: 'logo.png', maxSize: 500000 }, // 500KB
     { src: 'Icon.png', maxSize: 100000 }, // 100KB
-    { src: 'image/agenda.jpg', maxSize: 50000 }, // 50KB
-    { src: 'image/adicionar-serviços.jpg', maxSize: 50000 },
-    { src: 'image/historico.jpg', maxSize: 50000 },
-    { src: 'image/serviços.jpg', maxSize: 50000 }
+    { src: 'agenda.jpg', maxSize: 50000 }, // 50KB
+    { src: 'adicionar-serviços.jpg', maxSize: 50000 },
+    { src: 'historico.jpg', maxSize: 50000 },
+    { src: 'serviços.jpg', maxSize: 50000 }
 ];
 
 console.log('🚀 Iniciando otimização de imagens...');
